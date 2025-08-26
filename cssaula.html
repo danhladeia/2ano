@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introdução ao CSS Interno</title>
+    <style>
+        /* Paleta de Cores e Fontes do VS Code */
+        :root {
+            --bg-vs-code: #1e1e1e;
+            --bg-vs-code-lighter: #252526;
+            --vs-code-blue: #569cd6;
+            --vs-code-yellow: #d7ba7d;
+            --vs-code-green: #6a9955;
+            --vs-code-orange: #ce9178;
+            --vs-code-light-blue: #9cdcfe;
+            --vs-code-comment: #6a9955;
+            --vs-code-string: #ce9178;
+            --vs-code-id: #d7ba7d;
+            --vs-code-class: #569cd6;
+            --vs-code-property: #c586c0;
+            --vs-code-value: #9cdcfe;
+        }
+
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* Estilo para as seções */
+        .secao {
+            background: #f8f9fa;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .secao h2 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .secao h3 {
+            color: #34495e;
+            font-size: 1.8em;
+            margin: 25px 0 15px 0;
+        }
+
+        .secao p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        /* Seção de introdução (com ID) */
+        #introducao {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            border-left: 5px solid #fdcb6e;
+        }
+
+        #introducao p {
+            color: rgb(0, 0, 0);
+            opacity: 0.95;
+        }
+
+        /* Estilo dos blocos de código com tema VS Code */
+        .exemplo-codigo {
+            background: var(--bg-vs-code);
+            color: #d4d4d4;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            border: 1px solid var(--bg-vs-code-lighter);
+            position: relative;
+            white-space: pre; /* Preserva os espaços e quebras de linha */
+            line-height: 0.5;
+        }
+        
+        /* Numeração de linha */
+        .exemplo-codigo .line-number {
+            display: inline-block;
+            width: 30px;
+            color: #858585;
+            text-align: right;
+            margin-right: 10px;
+            user-select: none;
+        }
+        
+        /* Cores de sintaxe */
+        .exemplo-codigo .tag { color: var(--vs-code-blue); }
+        .exemplo-codigo .attribute { color: var(--vs-code-yellow); }
+        .exemplo-codigo .string { color: var(--vs-code-orange); }
+        .exemplo-codigo .comment { color: var(--vs-code-green); }
+        .exemplo-codigo .selector { color: var(--vs-code-yellow); }
+        .exemplo-codigo .property { color: var(--vs-code-light-blue); }
+        .exemplo-codigo .value { color: var(--vs-code-light-blue); }
+        .exemplo-codigo .keyword { color: var(--vs-code-property); }
+        .exemplo-codigo .at-rule { color: var(--vs-code-property); }
+
+        .exemplo-visual {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            background: #fafafa;
+        }
+
+        /* Demonstrações de fundo e texto */
+        .demo-background-1, .demo-background-2, .demo-background-3,
+        .padding-pequeno, .padding-medio, .padding-grande, .padding-customizado {
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .demo-background-1 { background-color: #ff6b6b; }
+        .demo-background-2 { background: linear-gradient(45deg, #667eea, #764ba2); }
+        .demo-background-3 {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23f39c12" opacity="0.3"/></svg>');
+            background-repeat: repeat;
+            background-size: 50px 50px;
+            background-color: #ecf0f1;
+            color: #333;
+        }
+
+        .texto-pequeno { font-size: 12px; }
+        .texto-medio { font-size: 16px; }
+        .texto-grande { font-size: 24px; }
+        .texto-muito-grande { font-size: 36px; }
+
+        .padding-pequeno { background: #e74c3c; padding: 5px; }
+        .padding-medio { background: #f39c12; padding: 20px; }
+        .padding-grande { background: #27ae60; padding: 40px; }
+        .padding-customizado { background: #8e44ad; padding: 10px 30px 20px 15px; }
+
+        .tabela-comandos {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .tabela-comandos th, .tabela-comandos td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .tabela-comandos th {
+            background: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tabela-comandos tr:nth-child(even) { background-color: #f2f2f2; }
+
+        .destaque {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .destaque strong { color: #d63031; }
+
+        .navegacao {
+            background: #34495e;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .navegacao a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 10px 20px;
+            background: #3498db;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .navegacao a:hover { background: #2980b9; }
+
+        /* Estilos de identação para o bloco de código */
+        .indent-1 { margin-left: 20px; }
+        .indent-2 { margin-left: 40px; }
+        .indent-3 { margin-left: 60px; }
+        .indent-4 { margin-left: 80px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Introdução ao CSS Interno</h1>
+            <p>Guia completo sobre estilos CSS, classes, IDs e principais comandos</p>
+        </div>
+
+        <div class="content">
+            <div class="secao" id="introducao">
+                <h2>O que é CSS Interno?</h2>
+                <p>CSS interno é uma forma de aplicar estilos CSS diretamente dentro do documento HTML, usando a tag &lt;style&gt; no cabeçalho (&lt;head&gt;) da página. Esta abordagem permite definir estilos específicos para uma única página web.</p>
+                
+                <p>O CSS interno é útil quando você quer aplicar estilos únicos a uma página específica, sem criar um arquivo CSS externo separado.</p>
+
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="tag">&lt;!DOCTYPE html&gt;</span></div>
+                    <div><span class="line-number">2</span><span class="tag">&lt;html&gt;</span></div>
+                    <div><span class="line-number">3</span><span class="tag indent-1">&lt;head&gt;</span></div>
+                    <div><span class="line-number">4</span><span class="tag indent-2">&lt;style&gt;</span></div>
+                    <div><span class="line-number">5</span><span class="selector indent-3">body</span> {</div>
+                    <div><span class="line-number">6</span><span class="property indent-4">  background-color</span>: <span class="value vs-code-light-blue">lightblue</span>;</div>
+                    <div><span class="line-number">7</span><span class="property indent-4">  font-family</span>: <span class="string vs-code-orange">'Arial'</span>, <span class="value vs-code-light-blue">sans-serif</span>;</div>
+                    <div><span class="line-number">8</span><span class="indent-3">}</span></div>
+                    <div><span class="line-number">9</span><span class="tag indent-2">&lt;/style&gt;</span></div>
+                    <div><span class="line-number">10</span><span class="tag indent-1">&lt;/head&gt;</span></div>
+                    <div><span class="line-number">11</span><span class="tag indent-1">&lt;body&gt;</span></div>
+                    <div><span class="line-number">12</span><span class="tag indent-2">&lt;h1&gt;</span><span class="value">Minha Página</span><span class="tag">&lt;/h1&gt;</span></div>
+                    <div><span class="line-number">13</span><span class="tag indent-1">&lt;/body&gt;</span></div>
+                    <div><span class="line-number">14</span><span class="tag">&lt;/html&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="secao">
+                <h2>Classes em CSS</h2>
+                <p>Classes são seletores CSS que permitem aplicar estilos a múltiplos elementos HTML. Uma classe é definida com um ponto (.) seguido do nome da classe.</p>
+
+                <h3>Como definir uma classe:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="selector">.minha-classe</span> {</div>
+                    <div><span class="line-number">2</span><span class="property indent-1">  color</span>: <span class="value vs-code-light-blue">blue</span>;</div>
+                    <div><span class="line-number">3</span><span class="property indent-1">  font-size</span>: <span class="value vs-code-light-blue">18px</span>;</div>
+                    <div><span class="line-number">4</span><span class="property indent-1">  background-color</span>: <span class="value vs-code-light-blue">yellow</span>;</div>
+                    <div><span class="line-number">5</span>}</div>
+                </div>
+
+                <h3>Como usar uma classe no HTML:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="tag">&lt;p</span> <span class="attribute">class</span>="<span class="string vs-code-orange">minha-classe</span>"<span class="tag">&gt;</span><span class="value">Este parágrafo usa a classe</span><span class="tag">&lt;/p&gt;</span></div>
+                    <div><span class="line-number">2</span><span class="tag">&lt;div</span> <span class="attribute">class</span>="<span class="string vs-code-orange">minha-classe</span>"<span class="tag">&gt;</span><span class="value">Esta div também usa a mesma classe</span><span class="tag">&lt;/div&gt;</span></div>
+                </div>
+
+                <div class="destaque">
+                    <strong>Vantagem das classes:</strong> Você pode reutilizar a mesma classe em vários elementos, mantendo consistência visual e facilitando a manutenção do código.
+                </div>
+
+                <div class="exemplo-visual">
+                    <h4>Exemplo Visual:</h4>
+                    <div style="color: blue; font-size: 18px; background-color: yellow; padding: 10px; margin: 5px 0;">
+                        Este texto demonstra como uma classe pode estilizar elementos
+                    </div>
+                </div>
+            </div>
+
+            <div class="secao">
+                <h2>IDs em CSS</h2>
+                <p>IDs são seletores únicos que devem ser aplicados a apenas um elemento por página. Um ID é definido com uma cerquilha (#) seguida do nome do ID.</p>
+
+                <h3>Como definir um ID:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="selector">#meu-id</span> {</div>
+                    <div><span class="line-number">2</span><span class="property indent-1">  color</span>: <span class="value vs-code-light-blue">red</span>;</div>
+                    <div><span class="line-number">3</span><span class="property indent-1">  font-weight</span>: <span class="value vs-code-light-blue">bold</span>;</div>
+                    <div><span class="line-number">4</span><span class="property indent-1">  text-align</span>: <span class="value vs-code-light-blue">center</span>;</div>
+                    <div><span class="line-number">5</span>}</div>
+                </div>
+
+                <h3>Como usar um ID no HTML:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="tag">&lt;h1</span> <span class="attribute">id</span>="<span class="string vs-code-orange">meu-id</span>"<span class="tag">&gt;</span><span class="value">Título Único</span><span class="tag">&lt;/h1&gt;</span></div>
+                </div>
+
+                <div class="destaque">
+                    <strong>Importante:</strong> Cada ID deve ser único na página! Não use o mesmo ID em múltiplos elementos. Para múltiplos elementos, use classes.
+                </div>
+
+                <div class="exemplo-visual">
+                    <h4>Exemplo Visual:</h4>
+                    <div style="color: red; font-weight: bold; text-align: center; padding: 10px; border: 2px solid red;">
+                        Este é um elemento com ID único
+                    </div>
+                </div>
+
+                <h3>Diferenças entre Classes e IDs:</h3>
+                <table class="tabela-comandos">
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Classes (.)</th>
+                        <th>IDs (#)</th>
+                    </tr>
+                    <tr>
+                        <td>Símbolo</td>
+                        <td>Ponto (.)</td>
+                        <td>Cerquilha (#)</td>
+                    </tr>
+                    <tr>
+                        <td>Reutilização</td>
+                        <td>Pode ser usada várias vezes</td>
+                        <td>Deve ser única por página</td>
+                    </tr>
+                    <tr>
+                        <td>Prioridade CSS</td>
+                        <td>Menor prioridade</td>
+                        <td>Maior prioridade</td>
+                    </tr>
+                    <tr>
+                        <td>Uso recomendado</td>
+                        <td>Estilos compartilhados</td>
+                        <td>Elementos únicos/específicos</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="secao">
+                <h2>Propriedade Background</h2>
+                <p>A propriedade <strong>background</strong> controla o fundo dos elementos HTML. É uma das propriedades mais versáteis do CSS.</p>
+
+                <h3>1. Background-Color (Cor de Fundo)</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="comment">/* Código hexadecimal */</span></div>
+                    <div><span class="line-number">2</span><span class="selector">.exemplo1</span> {</div>
+                    <div><span class="line-number">3</span><span class="property indent-1">  background-color</span>: <span class="value vs-code-light-blue">#ff6b6b</span>;</div>
+                    <div><span class="line-number">4</span><span class="indent-1">}</span></div>
+                    <div><span class="line-number">5</span><span class="comment">/* Nome da cor */</span></div>
+                    <div><span class="line-number">6</span><span class="selector">.exemplo2</span> {</div>
+                    <div><span class="line-number">7</span><span class="property indent-1">  background-color</span>: <span class="value vs-code-light-blue">red</span>;</div>
+                    <div><span class="line-number">8</span><span class="indent-1">}</span></div>
+                    <div><span class="line-number">9</span><span class="comment">/* RGB */</span></div>
+                    <div><span class="line-number">10</span><span class="selector">.exemplo3</span> {</div>
+                    <div><span class="line-number">11</span><span class="property indent-1"> background-color</span>: <span class="value vs-code-light-blue">rgb(255, 107, 107)</span>;</div>
+                    <div><span class="line-number">12</span><span class="indent-1">}</span></div>
+                </div>
+                <div class="exemplo-visual">
+                    <div class="demo-background-1">Exemplo com background-color sólido</div>
+                </div>
+
+                <h3>2. Background Gradiente</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="selector">.exemplo2</span> {</div>
+                    <div><span class="line-number">2</span><span class="property indent-1">  background</span>: <span class="value vs-code-light-blue">linear-gradient(45deg, #667eea, #764ba2)</span>;</div>
+                    <div><span class="line-number">3</span><span class="indent-1">}</span></div>
+                </div>
+                <div class="exemplo-visual">
+                    <div class="demo-background-2">Exemplo com gradiente linear</div>
+                </div>
+
+                <h3>3. Background-Image (Imagem de Fundo)</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="selector">.exemplo3</span> {</div>
+                    <div><span class="line-number">2</span><span class="property indent-1">  background-image</span>: <span class="value vs-code-light-blue">url(</span><span class="string vs-code-orange">'caminho/para/imagem.jpg'</span><span class="value vs-code-light-blue">)</span>;</div>
+                    <div><span class="line-number">3</span><span class="property indent-1">  background-repeat</span>: <span class="value vs-code-light-blue">no-repeat</span>;</div>
+                    <div><span class="line-number">4</span><span class="property indent-1">  background-size</span>: <span class="value vs-code-light-blue">cover</span>;</div>
+                    <div><span class="line-number">5</span><span class="property indent-1">  background-position</span>: <span class="value vs-code-light-blue">center</span>;</div>
+                    <div><span class="line-number">6</span><span class="indent-1">}</span></div>
+                </div>
+                <div class="exemplo-visual">
+                    <div class="demo-background-3">Exemplo com padrão de fundo</div>
+                </div>
+
+                <h3>Principais propriedades de Background:</h3>
+                <table class="tabela-comandos">
+                    <tr>
+                        <th>Propriedade</th>
+                        <th>Descrição</th>
+                        <th>Exemplo</th>
+                    </tr>
+                    <tr>
+                        <td>background-color</td>
+                        <td>Define a cor de fundo</td>
+                        <td>background-color: blue;</td>
+                    </tr>
+                    <tr>
+                        <td>background-image</td>
+                        <td>Define uma imagem de fundo</td>
+                        <td>background-image: url('img.jpg');</td>
+                    </tr>
+                    <tr>
+                        <td>background-repeat</td>
+                        <td>Controla repetição da imagem</td>
+                        <td>background-repeat: no-repeat;</td>
+                    </tr>
+                    <tr>
+                        <td>background-size</td>
+                        <td>Tamanho da imagem de fundo</td>
+                        <td>background-size: cover;</td>
+                    </tr>
+                    <tr>
+                        <td>background-position</td>
+                        <td>Posição da imagem</td>
+                        <td>background-position: center;</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="secao">
+                <h2>Propriedade Font-Size</h2>
+                <p>A propriedade <strong>font-size</strong> controla o tamanho da fonte do texto. Existem várias unidades que podem ser usadas.</p>
+
+                <h3>Unidades de Medida:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="comment">/* Pixels (absoluto) */</span></div>
+                    <div><span class="line-number">2</span><span class="selector">.texto-pixels</span> { <span class="property">font-size</span>: <span class="value">16px</span>; }</div>
+                    <div><span class="line-number">3</span><span class="comment">/* Em (relativo ao elemento pai) */</span></div>
+                    <div><span class="line-number">4</span><span class="selector">.texto-em</span> { <span class="property">font-size</span>: <span class="value">1.2em</span>; }</div>
+                    <div><span class="line-number">5</span><span class="comment">/* Rem (relativo ao elemento raiz) */</span></div>
+                    <div><span class="line-number">6</span><span class="selector">.texto-rem</span> { <span class="property">font-size</span>: <span class="value">1.5rem</span>; }</div>
+                    <div><span class="line-number">7</span><span class="comment">/* Porcentagem */</span></div>
+                    <div><span class="line-number">8</span><span class="selector">.texto-porcentagem</span> { <span class="property">font-size</span>: <span class="value">120%</span>; }</div>
+                </div>
+
+                <div class="exemplo-visual">
+                    <h4>Exemplos Visuais:</h4>
+                    <p class="texto-pequeno">Texto pequeno (12px)</p>
+                    <p class="texto-medio">Texto médio (16px)</p>
+                    <p class="texto-grande">Texto grande (24px)</p>
+                    <p class="texto-muito-grande">Texto muito grande (36px)</p>
+                </div>
+
+                <h3>Valores Pré-definidos:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="property">font-size</span>: <span class="value vs-code-light-blue">xx-small</span>; <span class="comment">/* Muito pequeno */</span></div>
+                    <div><span class="line-number">2</span><span class="property">font-size</span>: <span class="value vs-code-light-blue">x-small</span>; <span class="comment">/* Pequeno */</span></div>
+                    <div><span class="line-number">3</span><span class="property">font-size</span>: <span class="value vs-code-light-blue">small</span>; <span class="comment">/* Pequeno */</span></div>
+                    <div><span class="line-number">4</span><span class="property">font-size</span>: <span class="value vs-code-light-blue">medium</span>; <span class="comment">/* Médio (padrão) */</span></div>
+                    <div><span class="line-number">5</span><span class="property">font-size</span>: <span class="value vs-code-light-blue">large</span>; <span class="comment">/* Grande */</span></div>
+                    <div><span class="line-number">6</span><span class="property">font-size</span>: <span class="value vs-code-light-blue">x-large</span>; <span class="comment">/* Muito grande */</span></div>
+                    <div><span class="line-number">7</span><span class="property">font-size</span>: <span class="value vs-code-light-blue">xx-large</span>; <span class="comment">/* Enorme */</span></div>
+                </div>
+
+                <div class="destaque">
+                    <strong>Dica:</strong> Use <strong>rem</strong> para consistência em toda a página, <strong>em</strong> para elementos relativos ao pai, e <strong>px</strong> quando precisar de controle absoluto.
+                </div>
+            </div>
+
+            <div class="secao">
+                <h2>Propriedade Padding</h2>
+                <p>A propriedade <strong>padding</strong> define o espaçamento interno de um elemento, ou seja, a distância entre o conteúdo e a borda do elemento.</p>
+
+                <h3>Formas de usar Padding:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="comment">/* Padding igual em todos os lados */</span></div>
+                    <div><span class="line-number">2</span><span class="selector">.exemplo1</span> { <span class="property">padding</span>: <span class="value">20px</span>; }</div>
+                    <div><span class="line-number">3</span></div>
+                    <div><span class="line-number">4</span><span class="comment">/* Padding vertical e horizontal */</span></div>
+                    <div><span class="line-number">5</span><span class="selector">.exemplo2</span> { <span class="property">padding</span>: <span class="value">15px 25px</span>; } <span class="comment">/* 15px top/bottom, 25px left/right */</span></div>
+                    <div><span class="line-number">6</span></div>
+                    <div><span class="line-number">7</span><span class="comment">/* Padding específico por lado */</span></div>
+                    <div><span class="line-number">8</span><span class="selector">.exemplo3</span> { <span class="property">padding</span>: <span class="value">10px 15px 20px 25px</span>; } <span class="comment">/* top right bottom left */</span></div>
+                    <div><span class="line-number">9</span></div>
+                    <div><span class="line-number">10</span><span class="comment">/* Padding individual */</span></div>
+                    <div><span class="line-number">11</span><span class="selector">.exemplo4</span> {</div>
+                    <div><span class="line-number">12</span><span class="property indent-1">  padding-top</span>: <span class="value">10px</span>;</div>
+                    <div><span class="line-number">13</span><span class="property indent-1">  padding-right</span>: <span class="value">15px</span>;</div>
+                    <div><span class="line-number">14</span><span class="property indent-1">  padding-bottom</span>: <span class="value">20px</span>;</div>
+                    <div><span class="line-number">15</span><span class="property indent-1">  padding-left</span>: <span class="value">25px</span>;</div>
+                    <div><span class="line-number">16</span><span class="indent-1">}</span></div>
+                </div>
+
+                <div class="exemplo-visual">
+                    <h4>Exemplos Visuais:</h4>
+                    <div class="padding-pequeno">Padding pequeno (5px)</div>
+                    <div class="padding-medio">Padding médio (20px)</div>
+                    <div class="padding-grande">Padding grande (40px)</div>
+                    <div class="padding-customizado">Padding customizado (10px 30px 20px 15px)</div>
+                </div>
+
+                <h3>Diferença entre Margin e Padding:</h3>
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="comment">/* MARGIN: espaço EXTERNO (fora da borda) */</span></div>
+                    <div><span class="line-number">2</span><span class="selector">.com-margin</span> {</div>
+                    <div><span class="line-number">3</span><span class="property indent-1">  margin</span>: <span class="value">20px</span>;</div>
+                    <div><span class="line-number">4</span><span class="property indent-1">  background-color</span>: <span class="value">red</span>;</div>
+                    <div><span class="line-number">5</span><span class="indent-1">}</span></div>
+                    <div><span class="line-number">6</span></div>
+                    <div><span class="line-number">7</span><span class="comment">/* PADDING: espaço INTERNO (dentro da borda) */</span></div>
+                    <div><span class="line-number">8</span><span class="selector">.com-padding</span> {</div>
+                    <div><span class="line-number">9</span><span class="property indent-1">  padding</span>: <span class="value">20px</span>;</div>
+                    <div><span class="line-number">10</span><span class="property indent-1">  background-color</span>: <span class="value">blue</span>;</div>
+                    <div><span class="line-number">11</span><span class="indent-1">}</span></div>
+                </div>
+
+                <div class="destaque">
+                    <strong>Lembre-se:</strong> Padding aumenta o tamanho total do elemento, enquanto margin cria espaço ao redor dele.
+                </div>
+            </div>
+
+            <div class="secao">
+                <h2>Principais Comandos CSS</h2>
+                <p>Aqui estão os comandos CSS mais utilizados para estilização básica:</p>
+
+                <table class="tabela-comandos">
+                    <tr>
+                        <th>Propriedade</th>
+                        <th>Descrição</th>
+                        <th>Exemplos de Valores</th>
+                    </tr>
+                    <tr>
+                        <td>color</td>
+                        <td>Cor do texto</td>
+                        <td>red, #ff0000, rgb(255,0,0)</td>
+                    </tr>
+                    <tr>
+                        <td>font-family</td>
+                        <td>Tipo de fonte</td>
+                        <td>Arial, "Times New Roman", sans-serif</td>
+                    </tr>
+                    <tr>
+                        <td>font-weight</td>
+                        <td>Peso da fonte</td>
+                        <td>normal, bold, 100-900</td>
+                    </tr>
+                    <tr>
+                        <td>text-align</td>
+                        <td>Alinhamento do texto</td>
+                        <td>left, center, right, justify</td>
+                    </tr>
+                    <tr>
+                        <td>margin</td>
+                        <td>Espaçamento externo</td>
+                        <td>10px, 5px 10px, auto</td>
+                    </tr>
+                    <tr>
+                        <td>border</td>
+                        <td>Borda do elemento</td>
+                        <td>1px solid black, 2px dashed red</td>
+                    </tr>
+                    <tr>
+                        <td>width</td>
+                        <td>Largura do elemento</td>
+                        <td>100px, 50%, auto</td>
+                    </tr>
+                    <tr>
+                        <td>height</td>
+                        <td>Altura do elemento</td>
+                        <td>200px, 30vh, auto</td>
+                    </tr>
+                    <tr>
+                        <td>display</td>
+                        <td>Tipo de exibição</td>
+                        <td>block, inline, flex, none</td>
+                    </tr>
+                    <tr>
+                        <td>position</td>
+                        <td>Posicionamento</td>
+                        <td>static, relative, absolute, fixed</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="secao">
+                <h2>Exemplo Prático Completo</h2>
+                <p>Vamos ver um exemplo prático que combina tudo o que aprendemos:</p>
+
+                <div class="exemplo-codigo">
+                    <div><span class="line-number">1</span><span class="tag">&lt;!DOCTYPE html&gt;</span></div>
+                    <div><span class="line-number">2</span><span class="tag">&lt;html</span> <span class="attribute">lang</span>="<span class="string vs-code-orange">pt-BR</span>"<span class="tag">&gt;</span></div>
+                    <div><span class="line-number">3</span><span class="tag indent-1">&lt;head&gt;</span></div>
+                    <div><span class="line-number">4</span><span class="tag indent-2">&lt;style&gt;</span></div>
+                    <div><span class="line-number">5</span><span class="comment indent-3">/* Reset básico */</span></div>
+                    <div><span class="line-number">6</span><span class="selector indent-3">*</span> {</div>
+                    <div><span class="line-number">7</span><span class="property indent-4">  margin</span>: <span class="value">0</span>;</div>
+                    <div><span class="line-number">8</span><span class="property indent-4">  padding</span>: <span class="value">0</span>;</div>
+                    <div><span class="line-number">9</span><span class="indent-3">}</span></div>
+                    <div><span class="line-number">10</span></div>
+                    <div><span class="line-number">11</span><span class="comment indent-3">/* Estilo do corpo */</span></div>
+                    <div><span class="line-number">12</span><span class="selector indent-3">body</span> {</div>
+                    <div><span class="line-number">13</span><span class="property indent-4">  font-family</span>: <span class="string vs-code-orange">'Arial'</span>, <span class="value vs-code-light-blue">sans-serif</span>;</div>
+                    <div><span class="line-number">14</span><span class="property indent-4">  background-color</span>: <span class="value vs-code-light-blue">#f0f0f0</span>;</div>
+                    <div><span class="line-number">15</span><span class="property indent-4">  padding</span>: <span class="value">20px</span>;</div>
+                    <div><span class="line-number">16</span><span class="indent-3">}</span></div>
+                    <div><span class="line-number">17</span></div>
+                    <div><span class="line-number">18</span><span class="comment indent-3">/* ID para o cabeçalho principal */</span></div>
+                    <div><span class="line-number">19</span><span class="selector indent-3">#cabecalho</span> {</div>
+                    <div><span class="line-number">20</span><span class="property indent-4">  background</span>: <span class="value vs-code-light-blue">linear-gradient(45deg, #3498db, #2c3e50)</span>;</div>
+                    <div><span class="line-number">21</span><span class="property indent-4">  color</span>: <span class="value vs-code-light-blue">white</span>;</div>
+                    <div><span class="line-number">22</span><span class="property indent-4">  padding</span>: <span class="value">30px</span>;</div>
+                    <div><span class="line-number">23</span><span class="property indent-4">  text-align</span>: <span class="value vs-code-light-blue">center</span>;</div>
+                    <div><span class="line-number">24</span><span class="property indent-4">  font-size</span>: <span class="value">24px</span>;</div>
+                    <div><span class="line-number">25</span><span class="property indent-4">  border-radius</span>: <span class="value">10px</span>;</div>
+                    <div><span class="line-number">26</span><span class="property indent-4">  margin-bottom</span>: <span class="value">20px</span>;</div>
+                    <div><span class="line-number">27</span><span class="indent-3">}</span></div>
+                    <div><span class="line-number">28</span></div>
+                    <div><span class="line-number">29</span><span class="comment indent-3">/* Classe para cards */</span></div>
+                    <div><span class="line-number">30</span><span class="selector indent-3">.card</span> {</div>
+                    <div><span class="line-number">31</span><span class="property indent-4">  background-color</span>: <span class="value vs-code-light-blue">white</span>;</div>
+                    <div><span class="line-number">32</span><span class="property indent-4">  padding</span>: <span class="value">25px</span>;</div>
+                    <div><span class="line-number">33</span><span class="property indent-4">  margin-bottom</span>: <span class="value">20px</span>;</div>
+                    <div><span class="line-number">34</span><span class="property indent-4">  border-radius</span>: <span class="value">8px</span>;</div>
+                    <div><span class="line-number">35</span><span class="property indent-4">  box-shadow</span>: <span class="value">0 4px 6px rgba(0,0,0,0.1)</span>;</div>
+                    <div><span class="line-number">36</span><span class="indent-3">}</span></div>
+                    <div><span class="line-number">37</span></div>
+                    <div><span class="line-number">38</span><span class="selector indent-3">.card h2</span> {</div>
+                    <div><span class="line-number">39</span><span class="property indent-4">  color</span>: <span class="value vs-code-light-blue">#2c3e50</span>;</div>
+                    <div><span class="line-number">40</span><span class="property indent-4">  font-size</span>: <span class="value">20px</span>;</div>
+                    <div><span class="line-number">41</span><span class="property indent-4">  margin-bottom</span>: <span class="value">15px</span>;</div>
+                    <div><span class="line-number">42</span><span class="indent-3">}</span></div>
+                    <div><span class="line-number">43</span></div>
+                    <div><span class="line-number">44</span><span class="comment indent-3">/* Classe para botões */</span></div>
+                    <div><span class="line-number">45</span><span class="selector indent-3">.botao</span> {</div>
+                    <div><span class="line-number">46</span><span class="property indent-4">  background-color</span>: <span class="value vs-code-light-blue">#3498db</span>;</div>
+                    <div><span class="line-number">47</span><span class="property indent-4">  color</span>: <span class="value vs-code-light-blue">white</span>;</div>
+                    <div><span class="line-number">48</span><span class="property indent-4">  padding</span>: <span class="value">12px 24px</span>;</div>
+                    <div><span class="line-number">49</span><span class="property indent-4">  border</span>: <span class="value vs-code-light-blue">none</span>;</div>
+                    <div><span class="line-number">50</span><span class="property indent-4">  border-radius</span>: <span class="value">5px</span>;</div>
+                    <div><span class="line-number">51</span><span class="property indent-4">  font-size</span>: <span class="value">16px</span>;</div>
+                    <div><span class="line-number">52</span><span class="property indent-4">  cursor</span>: <span class="value vs-code-light-blue">pointer</span>;</div>
+                    <div><span class="line-number">53</span><span class="indent-3">}</span></div>
+                    <div><span class="line-number">54</span><span class="tag indent-2">&lt;/style&gt;</span></div>
+                    <div><span class="line-number">55</span><span class="tag indent-1">&lt;/head&gt;</span></div>
+                    <div><span class="line-number">56</span><span class="tag indent-1">&lt;body&gt;</span></div>
+                    <div><span class="line-number">57</span><span class="tag indent-2">&lt;div</span> <span class="attribute">id</span>="<span class="string vs-code-orange">cabecalho</span>"<span class="tag">&gt;</span></div>
+                    <div><span class="line-number">58</span><span class="tag indent-3">&lt;h1&gt;</span><span class="value">Meu Site com CSS</span><span class="tag">&lt;/h1&gt;</span></div>
+                    <div><span class="line-number">59</span><span class="tag indent-2">&lt;/div&gt;</span></div>
+                    <div><span class="line-number">60</span></div>
+                    <div><span class="line-number">61</span><span class="tag indent-2">&lt;div</span> <span class="attribute">class</span>="<span class="string vs-code-orange">card</span>"<span class="tag">&gt;</span></div>
+                    <div><span class="line-number">62</span><span class="tag indent-3">&lt;h2&gt;</span><span class="value">Primeiro Card</span><span class="tag">&lt;/h2&gt;</span></div>
+                    <div><span class="line-number">63</span><span class="tag indent-3">&lt;p&gt;</span><span class="value">Este é um exemplo de card estilizado.</span><span class="tag">&lt;/p&gt;</span></div>
+                    <div><span class="line-number">64</span><span class="tag indent-3">&lt;button</span> <span class="attribute">class</span>="<span class="string vs-code-orange">botao</span>"<span class="tag">&gt;</span><span class="value">Clique Aqui</span><span class="tag">&lt;/button&gt;</span></div>
+                    <div><span class="line-number">65</span><span class="tag indent-2">&lt;/div&gt;</span></div>
+                    <div><span class="line-number">66</span></div>
+                    <div><span class="line-number">67</span><span class="tag indent-2">&lt;div</span> <span class="attribute">class</span>="<span class="string vs-code-orange">card</span>"<span class="tag">&gt;</span></div>
+                    <div><span class="line-number">68</span><span class="tag indent-3">&lt;h2&gt;</span><span class="value">Segundo Card</span><span class="tag">&lt;/h2&gt;</span></div>
+                    <div><span class="line-number">69</span><span class="tag indent-3">&lt;p&gt;</span><span class="value">Mesmo estilo, conteúdo diferente.</span><span class="tag">&lt;/p&gt;</span></div>
+                    <div><span class="line-number">70</span><span class="tag indent-3">&lt;button</span> <span class="attribute">class</span>="<span class="string vs-code-orange">botao</span>"<span class="tag">&gt;</span><span class="value">Outro Botão</span><span class="tag">&lt;/button&gt;</span></div>
+                    <div><span class="line-number">71</span><span class="tag indent-2">&lt;/div&gt;</span></div>
+                    <div><span class="line-number">72</span><span class="tag indent-1">&lt;/body&gt;</span></div>
+                    <div><span class="line-number">73</span><span class="tag">&lt;/html&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="secao">
+                <h2>Conclusão</h2>
+                <p>O CSS interno é uma excelente forma de começar a estilizar suas páginas web. Lembre-se dos pontos principais:</p>
+                
+                <div class="destaque">
+                    <strong>Pontos-chave:</strong>
+                    <br>• Classes (.) são reutilizáveis e ideais para estilos compartilhados
+                    <br>• IDs (#) são únicos e têm maior prioridade
+                    <br>• Background controla cores, gradientes e imagens de fundo
+                    <br>• Font-size define o tamanho da fonte (px, em, rem, %)
+                    <br>• Padding cria espaçamento interno nos elementos
+                    <br>• Pratique combinando diferentes propriedades para criar layouts interessantes
+                </div>
+            </div>
+        </div>
+
+        <div class="navegacao">
+            <a href="#introducao">Introdução</a>
+            <a href="javascript:window.scrollTo(0,0)">Voltar ao Topo</a>
+            <a href="javascript:window.print()">Imprimir Guia</a>
+        </div>
+    </div>
+</body>
+</html>
